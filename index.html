@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surah Al-Fatihah — Memorization Game</title>
+  <meta name="theme-color" content="#1b4d3e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Al-Fatihah" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="goHomeBtn" aria-label="Return to game home">
+        <span class="brand-emblem" aria-hidden="true">١</span>
+        <span class="brand-text">
+          <span class="brand-title">Al-Fatihah Hifz</span>
+          <span class="brand-sub">Memorize · Listen · Master</span>
+        </span>
+      </button>
+
+      <div class="header-controls">
+        <div class="control-group" role="group" aria-label="Reading aids">
+          <button type="button" class="chip-toggle active" id="toggleTranslit" title="Show/Hide Transliteration">ABC</button>
+          <button type="button" class="chip-toggle active" id="toggleTranslation" title="Show/Hide English Translation">EN</button>
+          <button type="button" class="chip-toggle" id="fontDecBtn" title="Smaller Arabic text">A−</button>
+          <button type="button" class="chip-toggle" id="fontIncBtn" title="Larger Arabic text">A+</button>
+          <button type="button" class="chip-toggle active" id="toggleSound" title="Toggle sound chimes">🔔</button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" id="installPwaBtn" hidden>Install App</button>
+
+        <div class="stat-pill" title="Total stars earned">
+          <span aria-hidden="true">★</span>
+          <strong id="headerStars">0</strong>
+          <span class="stat-dim">/ 21</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- HOME / DASHBOARD VIEW -->
+    <section id="homeView" class="view">
+      <div class="hero-card">
+        <div class="hero-arabic" dir="rtl" lang="ar">سُورَةُ الْفَاتِحَةِ</div>
+        <p class="hero-meta">The Opening · 7 Ayat · 29 Words</p>
+        <h1>A peaceful, interactive game to memorize Surah Al-Fatihah</h1>
+        <p class="hero-desc">
+          Listen with repetition, explore word-by-word meanings, rebuild each ayah from shuffled Arabic tiles, fill in blanks, and test your full memory recall.
+        </p>
+
+        <div class="progress-summary">
+          <div class="progress-bar-wrap">
+            <div class="progress-label">
+              <span>Surah Mastery Progress</span>
+              <strong id="masteryLabel">0 of 7 Ayat Mastered</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="masteryFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong id="statXP">0</strong>
+              <span>XP</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statStreak">0</strong>
+              <span>Best Streak</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statStars">0 / 21</strong>
+              <span>Stars</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Ayah Star Map -->
+        <div class="ayah-dots" id="ayahMasteryMap" aria-label="Mastery per ayah"></div>
+      </div>
+
+      <div class="section-head">
+        <h2>Choose a Memorization Game</h2>
+        <button type="button" class="link-btn" id="resetProgressBtn">Reset Progress</button>
+      </div>
+
+      <div class="modes-grid">
+        <button type="button" class="mode-card" data-mode="learn">
+          <div class="mode-icon emerald">📖</div>
+          <div class="mode-badge">Step 1 · Foundation</div>
+          <h3>Learn &amp; Listen</h3>
+          <p>Read all 7 ayat with Mishary Alafasy recitation, 3× loop repeat, and tap any word to learn its meaning.</p>
+          <span class="mode-cta">Start Studying →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="puzzle">
+          <div class="mode-icon gold">🧩</div>
+          <div class="mode-badge">Step 2 · Active Recall</div>
+          <h3>Word Order Puzzle</h3>
+          <p>Rebuild each ayah in the correct right-to-left Arabic order from shuffled word tiles with optional hints.</p>
+          <span class="mode-cta">Play Puzzle →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="fill">
+          <div class="mode-icon teal">✍️</div>
+          <div class="mode-badge">Step 3 · Precision</div>
+          <h3>Fill in the Missing Word</h3>
+          <p>Spot the missing Arabic word(s) inside an ayah. Choose Easy (1 blank), Medium (2), or Hard (3).</p>
+          <span class="mode-cta">Play Fill-in-Blank →</span>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="order">
+          <div class="mode-icon plum">🔢</div>
+          <div class="mode-badge">Step 4 · Flow</div>
+          <h3>Arrange the 7 Ayat</h3>
+          <p>Put all 7 verses of Surah Al-Fatihah into the exact sequence from Ayah 1 through Ayah 7.</p>
+          <span class="mode-cta">Order the Surah →</span>
+        </button>
+
+        <button type="button" class="mode-card featured" data-mode="recall">
+          <div class="mode-icon dark">🌟</div>
+          <div class="mode-badge">Step 5 · Mastery Test</div>
+          <h3>Full Memory Challenge</h3>
+          <p>Read the Surah seamlessly from start to finish by picking each next word in sequence — build a 29-word streak!</p>
+          <span class="mode-cta">Take the Challenge →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME ARENA VIEW -->
+    <section id="gameView" class="view" hidden>
+      <div class="arena-top">
+        <button type="button" class="btn btn-outline btn-sm" id="backToHomeBtn">← All Games</button>
+        <div class="arena-title-wrap">
+          <h2 id="arenaTitle">Mode</h2>
+          <p id="arenaSubtitle" class="muted"></p>
+        </div>
+        <div class="arena-stats">
+          <span class="arena-pill" id="arenaStreakPill" hidden>🔥 <strong id="arenaStreak">0</strong></span>
+          <span class="arena-pill" id="arenaProgressPill">1 / 7</span>
+        </div>
+      </div>
+
+      <!-- Optional Difficulty / Controls Bar -->
+      <div class="arena-toolbar" id="arenaToolbar" hidden></div>
+
+      <!-- Dynamic Game Canvas -->
+      <div class="arena-card" id="arenaCard"></div>
+
+      <!-- Audio Notice Bar -->
+      <p class="audio-note" id="audioNote" hidden></p>
+    </section>
+
+    <!-- ROUND COMPLETE VIEW -->
+    <section id="resultView" class="view" hidden>
+      <div class="result-card">
+        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+        <div class="result-stars" id="resultStars">★★★</div>
+        <p class="eyebrow" id="resultEyebrow">MashaAllah!</p>
+        <h2 id="resultTitle">Round Complete</h2>
+        <p class="result-msg" id="resultMsg"></p>
+
+        <div class="result-metrics">
+          <div><strong id="resScore">0%</strong><span>Accuracy</span></div>
+          <div><strong id="resXP">+0</strong><span>XP Earned</span></div>
+          <div><strong id="resStreak">0</strong><span>Best Streak</span></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-outline" id="resultHomeBtn">Back to Games</button>
+          <button type="button" class="btn btn-outline" id="resultRetryBtn">Play Again</button>
+          <button type="button" class="btn btn-primary" id="resultNextBtn">Next Game →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Arabic text: Surah Al-Fatihah (1:1–7) · Translation: Saheeh International · Audio recitation: Mishary Rashid Alafasy via EveryAyah.
+      </p>
+      <p class="muted">All progress and stars are saved privately in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installPwaBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.hidden = false;
+    });
+    installBtn?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      if (installBtn) installBtn.hidden = true;
+    });
+  </script>
+</body>
+</html>

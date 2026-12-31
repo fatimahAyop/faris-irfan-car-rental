@@ -1,0 +1,18 @@
+{
+  "name": "Al-Fatihah Hifz — Memorization Game",
+  "short_name": "Al-Fatihah",
+  "description": "Interactive game to memorize Surah Al-Fatihah with word-by-word meanings, puzzles, fill-in-the-blank, ayat ordering, and recitation audio.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#1b4d3e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
